@@ -4,7 +4,7 @@ Welcome to the official, and the only legitimate, source of information for **Ca
 This document serves as the public face of the app, providing a user guide and a dedicated space for feedback. 
 
 ## License
-This software is provided as freeware. You are free to redistribute the exact binary file for free, but charging money for it—either standalone or as part of a larger electronic or physical package—is strictly prohibited. See the [LICENSE](LICENSE) file for full details.
+This software is provided as freeware. You are free to redistribute the exact binary file for free, but charging money for it — either standalone or as part of a larger electronic or physical package—is strictly prohibited. See the [LICENSE](LICENSE) file for full details.
 
 ## Table of Contents
 1. [Introduction](#introduction)
@@ -62,7 +62,7 @@ CalleeTune is designed with a straightforward interface so you can configure you
     </td>
     <td valign="top" width="400" align="center">
       <img src="images/image_2.jpg" alt="Track status diagnostic box" width="400"><br>
-      The sign that all the pieces are in place for CalleeTune to function smoothly.
+      A sign that all the pieces are in place for CalleeTune to function smoothly.
     </td>
     <td valign="top" width="400" align="center">
       <img src="images/image_3.jpg" alt="Enable ringtone resume toggle" width="400"><br>
@@ -70,25 +70,45 @@ CalleeTune is designed with a straightforward interface so you can configure you
     </td>
     <td valign="top" width="400" align="center">
       <img src="images/image_4.jpg" alt="Enable playback in DND toggle" width="400"><br>
-      CalleeTune would be disabled if any of the mandatory permissions are either missing or revoked. This is indicated as a notification during an incoming call to fix. Opening the app would automatically request the missing permission(s). Here, Notification permission is missing. However, this is not mandatory, but, critical to be informed about when the permissions are revoked in the background by Android. Once disabled, the app would remain disabled and have to be enabled manually by toggling "Enable CalleeTune".
+      CalleeTune would be disabled if any of the mandatory permissions are either missing or revoked. This is indicated as a notification during an incoming call to fix.
+    </td>
+    <td valign="top" width="400" align="center">
+      <img src="images/image_5.jpg" alt="Select audio button" width="400"><br>
+      Missing phone call permission.
+    </td>
+    <td valign="top" width="400" align="center">
+      <img src="images/image_6.jpg" alt="Missing phone & audio access permission" width="400"><br>
+      Missing phone and audio permission.
+    </td>
+    <td valign="top" width="400" align="center">
+      <img src="images/image_7.jpg" alt="Missing phone call logs access permission" width="400"><br>
+      Missing phone call logs access permission. Required only if per-contact-rigntone feature is enabled.
     </td>
   </tr>
   <tr>
     <td valign="top" width="400" align="center">
-      <img src="images/image_6.jpg" alt="Select audio button" width="400"><br>
-      Missing phone call permission.
+      <img src="images/image_8.jpg" alt="Missing contacts access permission" width="400"><br>
+      Missing phone contacts access permission. Required only if per-contact-rigntone feature is enabled.
     </td>
     <td valign="top" width="400" align="center">
-      <img src="images/image_7.jpg" alt="Preview play and pause button" width="400"><br>
-      Missing phone and audio permission.
+      <img src="images/image_9.jpg" alt="Default CallerId" width="400"><br>
+      Request to set CalleeTune as default caller ID app. Required only if per-contact-rigntone feature is enabled.
     </td>
     <td valign="top" width="400" align="center">
-      <img src="images/image_8.jpg" alt="Set as ringtone button" width="400"><br>
-      The user is notified if any of the critical permissions are missing, and provides the means to fix it. Here, mandatory whitelisting from battery-optimisation is revoked. The permissions manager has notified this. See the colour of the button at the bottom-centre of the UI.
+      <img src="images/image_16.jpg" alt="Set as ringtone button" width="400"><br>
+      CalleeTune notifies the user if any of the critical permissions are missing, and provides means to fix them.
     </td>
     <td valign="top" width="400" align="center">
-      <img src="images/image_9.jpg" alt="Reset position button" width="400"><br>
-      Here one of the mandatory sub-requirement to work in DND-mode is missing. So, CalleeTune would function as expected outside of DND-mode, but, would remain disabled in DND-mode. The permission manager duly notifies the same.
+      <img src="images/image_10.jpg" alt="Call Screening permissions missing" width="400"><br>
+      Missing Call Screening permission. Revocation of this permission would play default ringtone even if a per-contact-feature is enabled.
+    </td>
+    <td valign="top" width="400" align="center">
+      <img src="images/image_13.jpg" alt="Contact assigned a ringtone" width="400"><br>
+      Per-contact feature not only allows a separate ringtone to a specific contact, but, also allows resumable playback for the same.
+    </td>
+    <td valign="top" width="400" align="center">
+      <img src="images/image_14.jpg" alt="Contacts listings" width="400"><br>
+      Manage contacts page lists the contacs with ringtones other than the default ringtone.
     </td>
   </tr>
 </table>
@@ -125,6 +145,8 @@ CalleeTune is designed with a straightforward interface so you can configure you
 * **Permissions Info (Lock Icon):** Details all the system permissions the app requires.
 * **Permission Alert (Cloud/Error Icon):** This icon flashes red to alert you if your device is missing any critical system permissions. Tapping it opens a tracker to help you fix the missing access.
 
+### 11. Feature - Assigning separate ringtone per-contact
+* **Purpose:** This feature mimics the native Android feature that allows assigning a contact its own ringtone that is different from the default ringtone. In addition, this feature allows control for resumable playback of the assigned ringtone for each contact. The feature consists of three buttons: **(1)** Feature enable-disable to the left; **(2)** The centre button that lets user assign a unique ringtone to a contact; **(3)** Right-most button allows user to manage contacts that have been assigned separate ringtone through this app.
 ---
 
 ## Permissions Explained
@@ -139,6 +161,7 @@ To make features like call-interception and ringtone-resuming possible, CalleeTu
   * *Note for Xiaomi Users:* MIUI completely throttles apps working in the background in ultra power-saving mode, even when mandatory permissions are granted. You must go to `Settings -> Apps -> Background autostart` and enable the CalleeTune toggle manually while configuring the app. Refer [this guide](https://dontkillmyapp.com/xiaomi) for more details.
 * **Do Not Disturb (DND) / DND Alarms:** Only requested if you explicitly enable the "Playback in DND" feature. It allows the app to bypass device silence. If denied, the app simply remains silent during DND mode and let Android handle the ringtone playback.
 
+* **Call Screening, Contacts and Call Logs:** Required for per-contact ringtone assigment. These three permissions together are required to determine whether the incoming caller is known and if it has been assigned a separate ringtone.
 ---
 
 ## Bug Reports & Feature Requests
